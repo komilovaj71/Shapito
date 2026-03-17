@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SENSORIKA - PYTHON 36 bitiruvchilari</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0b1121; color: #e0e0ff; font-family: Arial, sans-serif; }
+
+    .navbar {
+      background: #0f162d;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #00c4ff44;
+    }
+
+    .logo { font-size: 2rem; font-weight: bold; color: #00d4ff; text-decoration: none; }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a, .nav-links span {
+      color: #d0d8ff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-links a:hover, .nav-links span:hover { color: #00d4ff; }
+
+    .dropdown { position: relative; }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: #141b2e;
+      min-width: 220px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+      border-radius: 6px;
+      z-index: 1;
+      top: 100%;
+      left: 0;
+      padding: 10px 0;
+    }
+    .dropdown:hover .dropdown-content { display: block; }
+    .dropdown-content a {
+      color: #d0d8ff;
+      padding: 10px 16px;
+      display: block;
+    }
+    .dropdown-content a:hover {
+      background: #1e2845;
+      color: #00d4ff;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #1e2845;
+      border-radius: 20px;
+      padding: 6px 12px;
+    }
+    .search-box input {
+      background: none;
+      border: none;
+      color: white;
+      outline: none;
+      width: 140px;
+    }
+
+    .login-btn {
+      background: #6c5ce7;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .login-btn:hover { background: #5a4bc7; }
+
+    .header-title { text-align: center; padding: 30px 20px; }
+    .header-title h1 { font-size: 1.7rem; color: #a0b0ff; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 15px 40px;
+    }
+
+    .card {
+      background: #141b2e;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2a3560;
+      transition: all 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #00d4ff88;
+      box-shadow: 0 12px 30px rgba(0, 212, 255, 0.15);
+    }
+    .card img { width: 100%; height: 300px; object-fit: cover; }
+    .card-content { padding: 18px; text-align: center; }
+    .name { font-size: 1.25rem; font-weight: bold; color: white; margin-bottom: 6px; }
+    .kurs { font-size: 1rem; color: #88ccff; margin-bottom: 10px; }
+    .guruh {
+      font-size: 0.9rem;
+      color: #99aaff;
+      background: rgba(0, 180, 255, 0.1);
+      padding: 5px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    .more { color: #00ffaa; text-decoration: none; font-weight: bold; }
+    .more:hover { color: #33ffcc; text-decoration: underline; }
+
+    @media (max-width: 900px) { .nav-links { gap: 15px; } }
+    @media (max-width: 700px) { .navbar { flex-direction: column; gap: 15px; } }
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: 1fr; }
+      .card img { height: 260px; }
+      .search-box input { width: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#" class="logo">SENSORIKA</a>
+
+    <div class="nav-links">
+      <a href="#">Bosh Sahifa</a>
+
+      <div class="dropdown">
+        <span>Kurslar ▼</span>
+        <div class="dropdown-content">
+          <a href="#">Python</a>
+          <a href="#">Frontend</a>
+          <a href="#">3DS Max</a>
+          <a href="#">Backend</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <span>Neyrotarmoqlar ▼</span>
+        <div class="dropdown-content">
+          <a href="#">AI Asoslari</a>
+          <a href="#">Deep Learning</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <span>Kasblar ▼</span>
+        <div class="dropdown-content">
+          <a href="#">Dasturchi</a>
+          <a href="#">Data Scientist</a>
+        </div>
+      </div>
+
+      <!-- Вот правильный порядок: новые группы сверху, Python снизу -->
+      <div class="dropdown">
+        <span>Bitiruvchilar ▼</span>
+        <div class="dropdown-content">
+          <a href="frontend.html">Frontend bitiruvchilari</a>
+          <a href="3dsmax.html">3DS Max bitiruvchilari</a>
+          <a href="backend.html">Backend bitiruvchilari</a>
+          <a href="index.html">PYTHON 36</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <span>Menyu ▼</span>
+        <div class="dropdown-content">
+          <a href="#">Yangiliklar</a>
+          <a href="#">Filiallar</a>
+          <a href="#">Biz haqimizda</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <span>Filiallar ▼</span>
+        <div class="dropdown-content">
+          <a href="#">Toshkent</a>
+          <a href="#">Samarqand</a>
+          <a href="#">Buxoro</a>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Qidirish...">
+      </div>
+
+      <a href="#" class="login-btn">Kirish</a>
+    </div>
+  </nav>
+
+  <div class="header-title">
+    <h1>PYTHON 36 - guruh bitiruvchilari</h1>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="./2026-3-17 19-13-43.png" alt="Samir">
+      <div class="card-content">
+        <div class="name">BATUROV SAMIR SUXROB O'G'LI</div>
+        <div class="kurs">Python dasturlash</div>
+        <div class="guruh">"PYTHON" 36 - guruh bitiruvchisi</div>
+        <a href="#" class="more">O'quvchi haqida →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="./2026-3-17 19-14-26.png" alt="Bexruz">
+      <div class="card-content">
+        <div class="name">BAXODIROV BEXRUZ BAXODIR O'G'LI</div>
+        <div class="kurs">Python dasturlash</div>
+        <div class="guruh">"PYTHON" 36 - guruh bitiruvchisi</div>
+        <a href="#" class="more">O'quvchi haqida →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="./2026-3-17 19-15-24.png" alt="Mashxura">
+      <div class="card-content">
+        <div class="name">BAKHTIYOROVA MASHXURA TOXIRJON QIZI</div>
+        <div class="kurs">Python dasturlash</div>
+        <div class="guruh">"PYTHON" 36 - guruh bitiruvchisi</div>
+        <a href="#" class="more">O'quvchi haqida →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="./2026-3-17 19-15-24.png" alt="Ulug'bek">
+      <div class="card-content">
+        <div class="name">VALIJONOV ULUG'BEK OTABEK O'G'LI</div>
+        <div class="kurs">Python dasturlash</div>
+        <div class="guruh">"PYTHON" 36 - guruh bitiruvchisi</div>
+        <a href="#" class="more">O'quvchi haqida →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="./2026-3-17 19-15-46.png" alt="Isroil">
+      <div class="card-content">
+        <div class="name">VAHOBOV ISROIL VOHIDOVICH</div>
+        <div class="kurs">Python dasturlash</div>
+        <div class="guruh">"PYTHON" 36 - guruh bitiruvchisi</div>
+        <a href="#" class="more">O'quvchi haqida →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="./2026-3-17 19-15-46.png" alt="Artyom">
+      <div class="card-content">
+        <div class="name">GASANOV ARTYOM VLADLENOVICH</div>
+        <div class="kurs">Python dasturlash</div>
+        <div class="guruh">"PYTHON" 36 - guruh bitiruvchisi</div>
+        <a href="#" class="more">O'quvchi haqida →</a>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SENSORIKA - 3DS Max bitiruvchilari</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0b1121; color: #e0e0ff; font-family: Arial, sans-serif; }
+
+    .navbar {
+      background: #0f162d;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #00c4ff44;
+    }
+
+    .logo { font-size: 2rem; font-weight: bold; color: #00d4ff; text-decoration: none; }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a, .nav-links span {
+      color: #d0d8ff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-links a:hover, .nav-links span:hover { color: #00d4ff; }
+
+    .dropdown { position: relative; }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: #141b2e;
+      min-width: 220px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+      border-radius: 6px;
+      z-index: 1;
+      top: 100%;
+      left: 0;
+      padding: 10px 0;
+    }
+    .dropdown:hover .dropdown-content { display: block; }
+    .dropdown-content a {
+      color: #d0d8ff;
+      padding: 10px 16px;
+      display: block;
+    }
+    .dropdown-content a:hover {
+      background: #1e2845;
+      color: #00d4ff;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #1e2845;
+      border-radius: 20px;
+      padding: 6px 12px;
+    }
+    .search-box input {
+      background: none;
+      border: none;
+      color: white;
+      outline: none;
+      width: 140px;
+    }
+
+    .login-btn {
+      background: #6c5ce7;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .login-btn:hover { background: #5a4bc7; }
+
+    .header-title { text-align: center; padding: 30px 20px; }
+    .header-title h1 { font-size: 1.7rem; color: #a0b0ff; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 15px 40px;
+    }
+
+    .card {
+      background: #141b2e;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2a3560;
+      transition: all 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #00d4ff88;
+      box-shadow: 0 12px 30px rgba(0, 212, 255, 0.15);
+    }
+    .card img { width: 100%; height: 300px; object-fit: cover; }
+    .card-content { padding: 18px; text-align: center; }
+    .name { font-size: 1.25rem; font-weight: bold; color: white; margin-bottom: 6px; }
+    .kurs { font-size: 1rem; color: #88ccff; margin-bottom: 10px; }
+    .guruh {
+      font-size: 0.9rem;
+      color: #99aaff;
+      background: rgba(0, 180, 255, 0.1);
+      padding: 5px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    .more { color: #00ffaa; text-decoration: none; font-weight: bold; }
+    .more:hover { color: #33ffcc; text-decoration: underline; }
+
+    @media (max-width: 900px) { .nav-links { gap: 15px; } }
+    @media (max-width: 700px) { .navbar { flex-direction: column; gap: 15px; } }
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: 1fr; }
+      .card img { height: 260px; }
+      .search-box input { width: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#" class="logo">SENSORIKA</a>
+
+    <div class="nav-links">
+      <a href="#">Bosh Sahifa</a>
+
+      <div class="dropdown">
+        <span>Kurslar ▼</span>
+        <div class="dropdown-content">
+          <a href="#">Python</a>
+          <a href="#">Frontend</a>
+          <a href="#">3DS Max</a>
+          <a href="#">Backend</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <span>Neyrotarmoqlar ▼</span>
+        <div class="dropdown-content">
+          <a href="#">AI Asoslari</a>
+          <a href="#">Deep Learning</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <span>Kasblar ▼</span>
+        <div class="dropdown-content">
+          <a href="#">Dasturchi</a>
+          <a href="#">Data Scientist</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <span>Bitiruvchilar ▼</span>
+        <div class="dropdown-content">
+          <a href="frontend.html">Frontend bitiruvchilari</a>
+          <a href="3dsmax.html">3DS Max bitiruvchilari</a>
+          <a href="backend.html">Backend bitiruvchilari</a>
+          <a href="index.html">PYTHON 36</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <span>Menyu ▼</span>
+        <div class="dropdown-content">
+          <a href="#">Yangiliklar</a>
+          <a href="#">Filiallar</a>
+          <a href="#">Biz haqimizda</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <span>Filiallar ▼</span>
+        <div class="dropdown-content">
+          <a href="#">Toshkent</a>
+          <a href="#">Samarqand</a>
+          <a href="#">Buxoro</a>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Qidirish...">
+      </div>
+
+      <a href="#" class="login-btn">Kirish</a>
+    </div>
+  </nav>
+
+  <div class="header-title">
+    <h1>3DS Max bitiruvchilari</h1>
+  </div>
+
+  <div class="grid">
+
+    <!-- Здесь будут твои карточки 3DS Max студентов -->
+    <!-- Пока placeholder-ы — замени на реальные имена и фото -->
+
+    <div class="card">
+      <img src="https://via.placeholder.com/400x300/2a3560/ffffff?text=Ism+Familya" alt="Student">
+      <div class="card-content">
+        <div class="name">ISMOILOV AZIZBEK SHUXRAT O'G'LI</div>
+        <div class="kurs">3DS Max modellashtirish</div>
+        <div class="guruh">"3DS MAX" 15 - guruh bitiruvchisi</div>
+        <a href="#" class="more">O'quvchi haqida →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://via.placeholder.com/400x300/3a4570/ffffff?text=Student+2" alt="Student">
+      <div class="card-content">
+        <div class="name">QODIROVA DILNOZA RUSTAM QIZI</div>
+        <div class="kurs">3DS Max modellashtirish</div>
+        <div class="guruh">"3DS MAX" 15 - guruh bitiruvchisi</div>
+        <a href="#" class="more">O'quvchi haqida →</a>
+      </div>
+    </div>
+
+    <!-- Добавь остальные карточки по аналогии -->
+
+  </div>
+
+</body>
+</html>

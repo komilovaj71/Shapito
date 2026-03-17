@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SENSORIKA - PYTHON 36 bitiruvchilari</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b1121;
+      color: #e0e0ff;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Header */
+    .navbar {
+      background: #0f162d;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #00c4ff44;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #00d4ff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a, .nav-links span {
+      color: #d0d8ff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-links a:hover, .nav-links span:hover {
+      color: #00d4ff;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: #141b2e;
+      min-width: 180px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+      border-radius: 6px;
+      z-index: 1;
+      top: 100%;
+      left: 0;
+      padding: 10px 0;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      color: #d0d8ff;
+      padding: 10px 16px;
+      display: block;
+    }
+
+    .dropdown-content a:hover {
+      background: #1e2845;
+      color: #00d4ff;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #1e2845;
+      border-radius: 20px;
+      padding: 6px 12px;
+    }
+
+    .search-box input {
+      background: none;
